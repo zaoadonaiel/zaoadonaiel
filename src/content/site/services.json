@@ -1,0 +1,43 @@
+{
+  "eyebrow": "WHAT WE OFFER",
+  "title": "DIGITAL\nSERVICES",
+  "subtitle": "We help churches, ministries, and organizations grow their reach online, with marketing that connects and hosting that never lets you down.",
+  "services": [
+    {
+      "number": "01",
+      "name": "Digital Marketing",
+      "tagline": "Reach more people. Keep your community connected.",
+      "features": [
+        { "name": "Social Media Management", "desc": "Content planning, design, posting, and engagement across every platform." },
+        { "name": "Search Engine Optimization", "desc": "Show up when people search for you, and for what you offer." },
+        { "name": "Email Campaigns", "desc": "Newsletters, event announcements, and follow-ups that get opened." },
+        { "name": "Paid Advertising", "desc": "Targeted campaigns on Google, Facebook, and Instagram." },
+        { "name": "Analytics & Reporting", "desc": "Clear monthly reports showing what's working and what's next." }
+      ]
+    },
+    {
+      "number": "02",
+      "name": "Web Hosting",
+      "tagline": "Fast, secure, and always online.",
+      "features": [
+        { "name": "Global Hosting", "desc": "Your site served from a worldwide network for fast loads anywhere." },
+        { "name": "SSL Security", "desc": "Free certificates and protection against attacks, included." },
+        { "name": "Domains & Email", "desc": "Domain registration, DNS, and setup handled for you." },
+        { "name": "Backups & Monitoring", "desc": "Automatic backups and around-the-clock uptime monitoring." },
+        { "name": "Ongoing Support", "desc": "Updates, fixes, and changes whenever you need them." }
+      ]
+    }
+  ],
+  "process_eyebrow": "HOW WE WORK",
+  "process_title": "Simple from Start to Launch",
+  "process": [
+    { "name": "Discover", "desc": "We learn about your organization, audience, and goals." },
+    { "name": "Plan", "desc": "We build a clear strategy and timeline that fits your budget." },
+    { "name": "Launch", "desc": "We set everything up and go live, with no stress on your end." },
+    { "name": "Grow", "desc": "We measure, refine, and support you as you grow." }
+  ],
+  "cta_title": "LET'S BUILD\nSOMETHING GREAT",
+  "cta_subtitle": "Tell us about your organization and we'll put together a plan that fits.",
+  "cta_label": "Get in Touch",
+  "cta_email": "info@zaoadonaiel.com"
+}

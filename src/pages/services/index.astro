@@ -1,8 +1,76 @@
 ---
-import PageLayout from '../../layouts/PageLayout.astro';
-import { Content, frontmatter } from '../../content/pages/services.md';
+import Layout from '../../layouts/Layout.astro';
+import Nav    from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import data   from '../../content/site/services.json';
+
+const lines = (s: string) => s.split('\n');
 ---
 
-<PageLayout title={frontmatter.title} eyebrow={frontmatter.eyebrow} updated={frontmatter.updated}>
-  <Content />
-</PageLayout>
+<Layout title="Services — Zao Adona El">
+  <Nav />
+
+  <section class="svc-hero">
+    <div class="svc-hero-glow" aria-hidden="true"></div>
+    <div class="svc-inner">
+      <p class="eyebrow-label">{data.eyebrow}</p>
+      <h1 class="svc-hero-title">
+        {lines(data.title).map((l, i, a) => <>{l}{i < a.length - 1 && <br />}</>)}
+      </h1>
+      <p class="svc-hero-sub">{data.subtitle}</p>
+      <div class="svc-hero-tags">
+        {data.services.map((s) => <a href={`#svc-${s.number}`} class="svc-tag">{s.name}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="svc-list">
+    <div class="svc-inner">
+      {data.services.map((s) => (
+        <article class="svc-card reveal" id={`svc-${s.number}`}>
+          <div class="svc-card-head">
+            <span class="svc-card-num">{s.number}</span>
+            <h2 class="svc-card-name">{s.name}</h2>
+            <p class="svc-card-tagline">{s.tagline}</p>
+          </div>
+          <ul class="svc-features">
+            {s.features.map((f) => (
+              <li class="svc-feature">
+                <h3>{f.name}</h3>
+                <p>{f.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="svc-process">
+    <div class="svc-inner">
+      <p class="eyebrow-label">{data.process_eyebrow}</p>
+      <h2 class="svc-section-title">{data.process_title}</h2>
+      <ol class="svc-steps">
+        {data.process.map((step, i) => (
+          <li class="svc-step reveal">
+            <span class="svc-step-num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{step.name}</h3>
+            <p>{step.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="svc-cta">
+    <div class="svc-inner">
+      <h2 class="svc-cta-title">
+        {lines(data.cta_title).map((l, i, a) => <>{l}{i < a.length - 1 && <br />}</>)}
+      </h2>
+      <p class="svc-cta-sub">{data.cta_subtitle}</p>
+      <a href={`mailto:${data.cta_email}`} class="btn-solid">{data.cta_label}</a>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
