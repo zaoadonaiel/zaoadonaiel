@@ -1,0 +1,51 @@
+---
+import footerData from '../content/site/footer.json';
+import locData    from '../content/site/locations.json';
+---
+
+<footer>
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="/logo-white.png" alt="Zao Adona El" class="logo-mark">
+      </div>
+      <p class="footer-tagline">{footerData.tagline}</p>
+    </div>
+
+    <div class="footer-cols">
+      <div class="footer-col">
+        <p class="footer-col-title">SITEMAP</p>
+        <ul>
+          <li><a href="/#hero">Home</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#beliefs">What We Believe</a></li>
+          <li><a href="/#locations">Locations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">CONTACT</p>
+        <ul>
+          <li><a href={`mailto:${footerData.contact_email}`}>{footerData.contact_email}</a></li>
+          {locData.items.map((loc) => (
+            <li><a href="/#locations">{loc.name}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">HELP</p>
+        <ul>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/terms-and-privacy/">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>{footerData.copyright} · Built with Astro</p>
+  </div>
+</footer>

@@ -1,0 +1,8 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { Content, frontmatter } from '../../content/pages/terms-of-service.md';
+---
+
+<PageLayout title={frontmatter.title} eyebrow={frontmatter.eyebrow} updated={frontmatter.updated}>
+  <Content />
+</PageLayout>

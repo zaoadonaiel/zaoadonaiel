@@ -1,19 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Nav    from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
 import heroData    from '../content/site/hero.json';
 import aboutData   from '../content/site/about.json';
 import beliefsData from '../content/site/beliefs.json';
 import quoteData   from '../content/site/quote.json';
 import locData     from '../content/site/locations.json';
 import visitData   from '../content/site/visit.json';
-import footerData  from '../content/site/footer.json';
-
-const navLinks = [
-  { href: '#hero',      label: 'Home' },
-  { href: '#about',     label: 'About' },
-  { href: '#beliefs',   label: 'What We Believe' },
-  { href: '#locations', label: 'Locations' },
-];
 
 const heroTitle  = heroData.title.split('\n');
 const visitTitle = visitData.title.split('\n');
@@ -21,39 +15,7 @@ const visitTitle = visitData.title.split('\n');
 
 <Layout>
 
-  <!-- ══════════════════════════════════════════
-       NAVBAR
-  ══════════════════════════════════════════ -->
-  <nav id="navbar">
-    <div class="nav-inner">
-      <a href="#hero" class="nav-logo">
-        <img src="/logo-white.png" alt="Zao Adona El" class="logo-mark">
-      </a>
-
-      <ul class="nav-links">
-        {navLinks.map((link) => (
-          <li><a href={link.href}>{link.label}</a></li>
-        ))}
-      </ul>
-
-      <a href="#visit" class="btn-solid nav-cta">{heroData.cta_primary_label}</a>
-
-      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobile-menu">
-    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">✕</button>
-    <ul>
-      {navLinks.map((link) => (
-        <li><a href={link.href}>{link.label}</a></li>
-      ))}
-      <li><a href="#visit">{heroData.cta_primary_label}</a></li>
-    </ul>
-  </div>
+  <Nav />
 
 
   <!-- ══════════════════════════════════════════
@@ -188,45 +150,6 @@ const visitTitle = visitData.title.split('\n');
   </section>
 
 
-  <!-- ══════════════════════════════════════════
-       FOOTER
-  ══════════════════════════════════════════ -->
-  <footer>
-    <div class="footer-inner">
-
-      <div class="footer-brand">
-        <div class="footer-logo">
-          <img src="/logo-white.png" alt="Zao Adona El" class="logo-mark">
-        </div>
-        <p class="footer-tagline">{footerData.tagline}</p>
-      </div>
-
-      <div class="footer-cols">
-        <div class="footer-col">
-          <p class="footer-col-title">SITEMAP</p>
-          <ul>
-            <li><a href="#about">Home</a></li>
-            <li><a href="#beliefs">About</a></li>
-            <li><a href="#beliefs">What We Believe</a></li>
-            <li><a href="#locations">Locations</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <p class="footer-col-title">CONTACT</p>
-          <ul>
-            <li><a href={`mailto:${footerData.contact_email}`}>{footerData.contact_email}</a></li>
-            {locData.items.map((loc) => (
-              <li><a href="#locations">{loc.name}</a></li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-      <p>{footerData.copyright} · Built with Astro</p>
-    </div>
-  </footer>
+  <Footer />
 
 </Layout>

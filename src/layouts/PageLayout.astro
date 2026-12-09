@@ -1,0 +1,31 @@
+---
+import Layout from './Layout.astro';
+import Nav    from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  updated?: string;
+}
+
+const { title, eyebrow, updated } = Astro.props;
+---
+
+<Layout title={`${title} — Zao Adona El`}>
+  <Nav />
+
+  <main class="page">
+    <header class="page-header">
+      {eyebrow && <p class="eyebrow-label">{eyebrow}</p>}
+      <h1 class="page-title">{title}</h1>
+      {updated && <p class="page-updated">Last updated {updated}</p>}
+    </header>
+
+    <article class="page-body">
+      <slot />
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

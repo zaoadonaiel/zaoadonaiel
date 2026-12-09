@@ -104,3 +104,27 @@ collections:
           - { label: Tagline, name: tagline, widget: text }
           - { label: Contact Email, name: contact_email, widget: string }
           - { label: Copyright Text, name: copyright, widget: string }
+
+  - name: pages
+    label: Pages
+    files:
+      - name: support
+        label: Support
+        file: src/content/pages/support.md
+        fields: &page_fields
+          - { label: Title, name: title, widget: string }
+          - { label: Eyebrow, name: eyebrow, widget: string, required: false }
+          - { label: Last Updated, name: updated, widget: string, required: false }
+          - { label: Body, name: body, widget: markdown }
+      - name: services
+        label: Services
+        file: src/content/pages/services.md
+        fields: *page_fields
+      - name: terms-of-service
+        label: Terms of Service
+        file: src/content/pages/terms-of-service.md
+        fields: *page_fields
+      - name: terms-and-privacy
+        label: Terms & Privacy
+        file: src/content/pages/terms-and-privacy.md
+        fields: *page_fields
