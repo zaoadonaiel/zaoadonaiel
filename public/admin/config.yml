@@ -116,10 +116,6 @@ collections:
           - { label: Eyebrow, name: eyebrow, widget: string, required: false }
           - { label: Last Updated, name: updated, widget: string, required: false }
           - { label: Body, name: body, widget: markdown }
-      - name: services
-        label: Services
-        file: src/content/pages/services.md
-        fields: *page_fields
       - name: terms-of-service
         label: Terms of Service
         file: src/content/pages/terms-of-service.md
@@ -128,3 +124,39 @@ collections:
         label: Terms & Privacy
         file: src/content/pages/terms-and-privacy.md
         fields: *page_fields
+
+  - name: services
+    label: Services Page
+    files:
+      - name: services
+        label: Services
+        file: src/content/site/services.json
+        fields:
+          - { label: Eyebrow, name: eyebrow, widget: string }
+          - { label: Title (new line = line break), name: title, widget: text }
+          - { label: Subtitle, name: subtitle, widget: text }
+          - label: Services
+            name: services
+            widget: list
+            fields:
+              - { label: Number, name: number, widget: string }
+              - { label: Name, name: name, widget: string }
+              - { label: Tagline, name: tagline, widget: string }
+              - label: Features
+                name: features
+                widget: list
+                fields:
+                  - { label: Name, name: name, widget: string }
+                  - { label: Description, name: desc, widget: text }
+          - { label: Process Eyebrow, name: process_eyebrow, widget: string }
+          - { label: Process Title, name: process_title, widget: string }
+          - label: Process Steps
+            name: process
+            widget: list
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Description, name: desc, widget: text }
+          - { label: CTA Title (new line = line break), name: cta_title, widget: text }
+          - { label: CTA Subtitle, name: cta_subtitle, widget: text }
+          - { label: CTA Button Label, name: cta_label, widget: string }
+          - { label: CTA Email, name: cta_email, widget: string }
